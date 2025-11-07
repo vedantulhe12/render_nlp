@@ -1,0 +1,25 @@
+# Render Deployment Configuration
+services:
+  - type: web
+    name: repair-nlp-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
+    plan: starter  # Recommended for ML models (upgrade if needed)
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.18
+      - key: HF_HOME
+        value: /tmp/huggingface
+      - key: HF_MODEL_QNA
+        value: Vedant367/model_qna
+      - key: HF_MODEL_ANOMALY
+        value: Vedant367/models_anamoly
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: CORS_ORIGINS
+        value: https://your-frontend-app.vercel.app,http://localhost:3000
+    healthCheckPath: /health
+    autoDeploy: true
